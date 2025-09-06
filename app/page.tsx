@@ -49,39 +49,39 @@ export default function Home() {
   ];
 
   return (
-    <div className="container mx-auto px-4 py-8 relative z-10">
-      <main className="space-y-12">
+    <div className="container mx-auto px-4 py-12 relative z-10">
+      <main className="space-y-16 max-w-5xl mx-auto">
         {/* Hero Section */}
-        <section className="text-center space-y-6 py-12 bg-white rounded-xl mario-shadow relative overflow-hidden">
-          <div className="flex justify-center mb-6">
-            <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-[#E52521] mario-shadow">
+        <section className="text-center space-y-8 py-16 glass-effect rounded-2xl relative overflow-hidden">
+          <div className="flex justify-center mb-8">
+            <div className="relative w-40 h-40 rounded-full overflow-hidden border-4 border-blue-500/20 glass-effect">
               <Image
                 src="/yash.png"
                 alt="Yash Thakker"
                 fill
                 style={{ objectFit: 'cover' }}
                 priority
+                className="hover:scale-105 transition-transform duration-300"
               />
             </div>
           </div>
-          <h1 className="font-press-start text-4xl md:text-5xl text-[#E52521]">
-            YASH THAKKER
+          <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-transparent bg-clip-text">
+            Yash Thakker
           </h1>
-          <p className="font-geist text-xl text-gray-700">
+          <p className="text-2xl text-gray-600 font-light">
             AI Instructor & Product Leader
           </p>
-          <div className="mt-8 space-y-2">
-            <div className="mario-coin inline-block">
-              <p className="font-press-start text-sm text-[#E52521]">⭐ LEVEL 12 ⭐</p>
+          <div className="mt-8">
+            <div className="floating-element inline-block bg-gradient-to-r from-blue-500/10 to-indigo-500/10 rounded-full px-6 py-2">
+              <p className="text-blue-600 font-semibold">✨ 12+ Years of Innovation ✨</p>
             </div>
-            <p className="font-press-start text-xs text-gray-600">12+ Years Experience</p>
           </div>
         </section>
 
         {/* About Section */}
-        <Card className="p-6 bg-white rounded-xl mario-shadow">
-          <h2 className="font-press-start text-2xl text-[#E52521] mb-4">ABOUT ME</h2>
-          <div className="font-geist space-y-4 text-gray-700">
+        <Card className="p-8 glass-effect rounded-2xl">
+          <h2 className="text-3xl font-bold text-blue-600 mb-6">About Me</h2>
+          <div className="space-y-4 text-gray-600 leading-relaxed">
             <p>
               A distinguished expert in the Generative AI industry with over 12 years of experience in building AI products and leading technical teams. Based in Mumbai, I've made significant contributions to AI education and entrepreneurship, reaching over 120,000 students worldwide.
             </p>
@@ -95,43 +95,43 @@ export default function Home() {
         </Card>
 
         {/* Core Expertise */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
           {CoreExpertise.map((skill) => (
-            <Card key={skill.title} className="p-4 text-center bg-white rounded-xl mario-shadow hover:transform hover:scale-105 transition-transform">
-              <div className="text-3xl mb-2">{skill.icon}</div>
-              <h3 className="font-press-start text-sm text-[#E52521]">{skill.title}</h3>
+            <Card key={skill.title} className="p-6 text-center card-hover rounded-xl">
+              <div className="text-4xl mb-4">{skill.icon}</div>
+              <h3 className="text-lg font-semibold text-gray-800">{skill.title}</h3>
             </Card>
           ))}
         </div>
 
         {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
-            <h3 className="font-press-start text-sm text-[#E52521]">TOTAL STUDENTS</h3>
-            <p className="font-geist text-3xl text-gray-800 mario-coin">120,000+</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="p-6 text-center stat-card rounded-xl">
+            <h3 className="text-lg font-semibold text-blue-600 mb-2">TOTAL STUDENTS</h3>
+            <p className="text-4xl font-bold text-gray-800 floating-element">120,000+</p>
           </Card>
-          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
-            <h3 className="font-press-start text-sm text-[#E52521]">UDEMY</h3>
-            <p className="font-geist text-3xl text-gray-800 mario-coin">90,000+</p>
+          <Card className="p-6 text-center stat-card rounded-xl">
+            <h3 className="text-lg font-semibold text-blue-600 mb-2">UDEMY</h3>
+            <p className="text-4xl font-bold text-gray-800 floating-element">90,000+</p>
           </Card>
-          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
-            <h3 className="font-press-start text-sm text-[#E52521]">YOUTUBE</h3>
-            <p className="font-geist text-3xl text-gray-800 mario-coin">11,000+</p>
+          <Card className="p-6 text-center stat-card rounded-xl">
+            <h3 className="text-lg font-semibold text-blue-600 mb-2">YOUTUBE</h3>
+            <p className="text-4xl font-bold text-gray-800 floating-element">11,000+</p>
           </Card>
         </div>
 
         {/* Products Section */}
-        <div className="space-y-6">
-          <h2 className="font-press-start text-2xl text-[#E52521] text-center">PRODUCTS BUILT</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="space-y-8">
+          <h2 className="text-3xl font-bold text-blue-600 text-center">Products Built</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {Products.map((product) => (
-              <Card key={product.name} className="p-6 bg-white rounded-xl mario-shadow hover:transform hover:scale-105 transition-transform">
-                <h3 className="font-press-start text-xl text-[#E52521] mb-2">{product.name}</h3>
-                <p className="font-geist text-gray-700 mb-4">{product.description}</p>
+              <Card key={product.name} className="p-8 card-hover rounded-xl">
+                <h3 className="text-2xl font-bold text-gray-800 mb-3">{product.name}</h3>
+                <p className="text-gray-600 mb-6">{product.description}</p>
                 {product.stats && (
-                  <div className="flex gap-4">
+                  <div className="flex flex-wrap gap-3">
                     {product.stats.map((stat, index) => (
-                      <span key={index} className="bg-[#E52521] text-white px-3 py-1 rounded-full text-sm font-press-start">
+                      <span key={index} className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white px-4 py-1.5 rounded-full text-sm font-medium">
                         {stat}
                       </span>
                     ))}
@@ -143,13 +143,12 @@ export default function Home() {
         </div>
 
         {/* Social Links */}
-        <div className="flex justify-center gap-4">
+        <div className="flex justify-center gap-6">
           {socialLinks.map((link) => (
             <HoverCard key={link.name}>
               <HoverCardTrigger asChild>
                 <Button
-                  variant="outline"
-                  className="mario-button bg-[#E52521] hover:bg-[#C41E3A] text-white transition-all duration-300 font-press-start mario-shadow"
+                  className="modern-button px-6 py-2 rounded-full text-base"
                   asChild
                 >
                   <a href={link.url} target="_blank" rel="noopener noreferrer">
@@ -157,8 +156,8 @@ export default function Home() {
                   </a>
                 </Button>
               </HoverCardTrigger>
-              <HoverCardContent className="bg-white mario-shadow">
-                <p className="font-geist text-gray-700">Connect with me on {link.name}</p>
+              <HoverCardContent className="glass-effect">
+                <p className="text-gray-600">Connect with me on {link.name}</p>
               </HoverCardContent>
             </HoverCard>
           ))}
