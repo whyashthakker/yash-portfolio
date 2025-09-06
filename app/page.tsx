@@ -1,103 +1,169 @@
 import Image from "next/image";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+
+// Mario-themed icons for expertise
+const CoreExpertise = [
+  { title: "Generative AI", icon: "🤖" },
+  { title: "Product Strategy", icon: "📊" },
+  { title: "SaaS Development", icon: "💻" },
+  { title: "AI Consulting", icon: "🔍" },
+  { title: "Technical Leadership", icon: "👥" },
+  { title: "Educational Design", icon: "📚" },
+];
+
+const Products = [
+  {
+    name: "olly.social",
+    description: "AI-powered social media extension for enhanced productivity",
+    stats: ["25K+ Users", "5K+ Paid"],
+  },
+  {
+    name: "snapy.ai",
+    description: "AI-powered content creation and automation platform",
+    stats: ["35K+ Users"],
+  },
+  {
+    name: "Explainx.ai",
+    description: "AI solutions for real-world business challenges",
+  },
+  {
+    name: "Revns.com",
+    description: "Innovative AI technology platform",
+  },
+];
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const socialLinks = [
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/goyashy/",
+      icon: "🔗"
+    },
+    {
+      name: "X",
+      url: "https://x.com/goyashy",
+      icon: "🐦"
+    }
+  ];
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="container mx-auto px-4 py-8 relative z-10">
+      <main className="space-y-12">
+        {/* Hero Section */}
+        <section className="text-center space-y-6 py-12 bg-white rounded-xl mario-shadow relative overflow-hidden">
+          <div className="flex justify-center mb-6">
+            <div className="relative w-32 h-32 rounded-full overflow-hidden border-2 border-[#E52521] mario-shadow">
+              <Image
+                src="/yash.png"
+                alt="Yash Thakker"
+                fill
+                style={{ objectFit: 'cover' }}
+                priority
+              />
+            </div>
+          </div>
+          <h1 className="font-press-start text-4xl md:text-5xl text-[#E52521]">
+            YASH THAKKER
+          </h1>
+          <p className="font-geist text-xl text-gray-700">
+            AI Instructor & Product Leader
+          </p>
+          <div className="mt-8 space-y-2">
+            <div className="mario-coin inline-block">
+              <p className="font-press-start text-sm text-[#E52521]">⭐ LEVEL 12 ⭐</p>
+            </div>
+            <p className="font-press-start text-xs text-gray-600">12+ Years Experience</p>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <Card className="p-6 bg-white rounded-xl mario-shadow">
+          <h2 className="font-press-start text-2xl text-[#E52521] mb-4">ABOUT ME</h2>
+          <div className="font-geist space-y-4 text-gray-700">
+            <p>
+              A distinguished expert in the Generative AI industry with over 12 years of experience in building AI products and leading technical teams. Based in Mumbai, I've made significant contributions to AI education and entrepreneurship, reaching over 120,000 students worldwide.
+            </p>
+            <p>
+              As the founder of AISOLO Technologies, I'm driving innovation through AI-powered solutions. My expertise spans product strategy, SaaS development, and AI consulting, helping businesses leverage cutting-edge technology for real-world applications.
+            </p>
+            <p>
+              MBA graduate from SIMSREE and holding a bachelor's degree in Information Technology, I combine technical expertise with business acumen to deliver impactful solutions.
+            </p>
+          </div>
+        </Card>
+
+        {/* Core Expertise */}
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {CoreExpertise.map((skill) => (
+            <Card key={skill.title} className="p-4 text-center bg-white rounded-xl mario-shadow hover:transform hover:scale-105 transition-transform">
+              <div className="text-3xl mb-2">{skill.icon}</div>
+              <h3 className="font-press-start text-sm text-[#E52521]">{skill.title}</h3>
+            </Card>
+          ))}
+        </div>
+
+        {/* Stats Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
+            <h3 className="font-press-start text-sm text-[#E52521]">TOTAL STUDENTS</h3>
+            <p className="font-geist text-3xl text-gray-800 mario-coin">120,000+</p>
+          </Card>
+          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
+            <h3 className="font-press-start text-sm text-[#E52521]">UDEMY</h3>
+            <p className="font-geist text-3xl text-gray-800 mario-coin">90,000+</p>
+          </Card>
+          <Card className="p-4 text-center bg-white rounded-xl mario-shadow">
+            <h3 className="font-press-start text-sm text-[#E52521]">YOUTUBE</h3>
+            <p className="font-geist text-3xl text-gray-800 mario-coin">11,000+</p>
+          </Card>
+        </div>
+
+        {/* Products Section */}
+        <div className="space-y-6">
+          <h2 className="font-press-start text-2xl text-[#E52521] text-center">PRODUCTS BUILT</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {Products.map((product) => (
+              <Card key={product.name} className="p-6 bg-white rounded-xl mario-shadow hover:transform hover:scale-105 transition-transform">
+                <h3 className="font-press-start text-xl text-[#E52521] mb-2">{product.name}</h3>
+                <p className="font-geist text-gray-700 mb-4">{product.description}</p>
+                {product.stats && (
+                  <div className="flex gap-4">
+                    {product.stats.map((stat, index) => (
+                      <span key={index} className="bg-[#E52521] text-white px-3 py-1 rounded-full text-sm font-press-start">
+                        {stat}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Social Links */}
+        <div className="flex justify-center gap-4">
+          {socialLinks.map((link) => (
+            <HoverCard key={link.name}>
+              <HoverCardTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="mario-button bg-[#E52521] hover:bg-[#C41E3A] text-white transition-all duration-300 font-press-start mario-shadow"
+                  asChild
+                >
+                  <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    {link.icon} {link.name}
+                  </a>
+                </Button>
+              </HoverCardTrigger>
+              <HoverCardContent className="bg-white mario-shadow">
+                <p className="font-geist text-gray-700">Connect with me on {link.name}</p>
+              </HoverCardContent>
+            </HoverCard>
+          ))}
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
