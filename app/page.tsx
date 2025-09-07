@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { Chat } from "@/components/ui/chat";
 
 // Mario-themed icons for expertise
 const CoreExpertise = [
@@ -163,6 +164,10 @@ export default function Home() {
           ))}
         </div>
       </main>
+      {/* Chat Component */}
+      <div className="fixed bottom-4 right-4 z-50">
+        <Chat />
+      </div>
     </div>
   );
 }
